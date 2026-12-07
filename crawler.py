@@ -19,6 +19,13 @@ url = "https://books.toscrape.com/"#"https://cognition.uni-osnabrueck.de/" #"htt
 # I define the root URL to restrict the crawler to this website
 root = "https://books.toscrape.com"
 
+# I use a list to store the URLs that still need to be visited
+agenda = [url]
+
+# use a set to store already visited URLs because
+# a set does not allow duplicate elements
+visited = set()
+
 # Send a GET request to download the website
 # Send an HTTP request to retrieve the website
 response = requests.get(url, timeout=10)
@@ -54,16 +61,24 @@ print(soup.title.get_text(strip=True))
 # These tags represent links to other pages
 links = soup.find_all("a")
 
+# check the initial state of both data structures
+print("Agenda:", agenda)
+print("Visited:", visited)
+
 # Loop through all the links found on the website
 for link in links:
     # The href attribute contains the destination of a link
     # Some of these links are relative instead of absolute URLs
-    href = print(link.get("href"))
+    #href = print(link.get("href"))
+    # I store the link destination in a variable for further processing
+    href = link.get("href")
 
 # Only process links that actually have a destination
     if href:
         # Convert relative URLs into absolute URLs
         absolute_url = urljoin(response.url, href)
+        # I remove fragments because they refer to sections of the same page
+        absolute_url, fragment = urldefrag(absolute_url)
         #print(absolute_url)
         # I only want to follow links belonging to my chosen website
         if absolute_url == root or absolute_url.startswith(root + "/"):
