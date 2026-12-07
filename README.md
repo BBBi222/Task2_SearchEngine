@@ -1,9 +1,9 @@
-Book Search Engine
+#Book Search Engine
 
 Part of the seminar Artificial Intelligence and the Web.
 The aim of this project is to develop a search engine that automatically crawls a website, indexes its content and allows users to search for relevant information through a web interface.
 
-I decided to build a book search engine using the website Books to Scrape. This website contains 1,000 books and was specifically designed for practicing web scraping.
+After encountering several errors with the initially tested websites, I decided to build a book search engine using the website Books to Scrape. This website contains 1,000 books and was specifically designed for practicing web scraping. I chose this website because of its clear HTML structure, different categories and numerous interconnected subpages.
 
 Project Structure:
 - crawler.py: Crawls the website and discovers internal links.

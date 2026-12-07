@@ -45,8 +45,9 @@ while agenda and len(visited) < max_pages:
 
     # Send a GET request to download the website
     # Send an HTTP request to retrieve the website
-    response = requests.get(url, timeout=10)
-
+    #response = requests.get(url, timeout=10) #old version with automatic redirects
+    #disable automatic redirects to prevent requests to external websites
+    response = requests.get(url, timeout=10, allow_redirects=False)
 
     # Use UTF-8 encoding to display special characters correctly
     # Without this, the pound symbol was displayed as Â£ instead of £
@@ -60,6 +61,17 @@ while agenda and len(visited) < max_pages:
     # 404 = website not found
     print(response.status_code)
 
+    # skip unsuccessful HTTP responses
+    if response.status_code != 200:
+        continue
+
+    # check whether the downloaded content is HTML
+    content_type = response.headers.get("Content-Type", "")
+
+    # only process HTML pages
+    if "text/html" not in content_type.lower():
+        continue
+
     # Parse the downloaded HTML using BeautifulSoup
     # html.parser is Python's built-in HTML parser
     # The variable soup contains the structured HTML content
@@ -67,8 +79,18 @@ while agenda and len(visited) < max_pages:
 
     # Extract the title of the website
     # strip=True removes unnecessary whitespace
-    print(soup.title.get_text(strip=True))
+    #print(soup.title.get_text(strip=True)) #print the title of the page
+    # I store the page title for later indexing
+    title = soup.title.get_text(strip=True) if soup.title else ""
+
+
     # print(soup.get_text(separator=" ", strip=True))
+
+    # store the extracted text content for later indexing
+    text = soup.get_text(separator=" ", strip=True)
+
+    print("Title:", title)
+    print("Text preview:", text[:200])
 
 
     # Extract the text content without HTML tags
@@ -100,8 +122,10 @@ while agenda and len(visited) < max_pages:
 
             # only want to follow links belonging to my chosen website
             if absolute_url == root or absolute_url.startswith(root + "/"):
-                print("Found:", absolute_url)
+                #print("Found:", absolute_url)
 
                 # avoid adding URLs that are already visited or in the agenda
                 if absolute_url not in visited and absolute_url not in agenda:
                     agenda.append(absolute_url)
+
+
