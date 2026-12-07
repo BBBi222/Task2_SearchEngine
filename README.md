@@ -1,1 +1,42 @@
-fill out a readme
+Book Search Engine
+
+Part of the seminar Artificial Intelligence and the Web.
+The aim of this project is to develop a search engine that automatically crawls a website, indexes its content and allows users to search for relevant information through a web interface.
+
+I decided to build a book search engine using the website Books to Scrape. This website contains 1,000 books and was specifically designed for practicing web scraping.
+
+Project Structure:
+- crawler.py: Crawls the website and discovers internal links.
+- requirements.txt: Contains the required Python libraries.
+- .gitignore: Excludes unnecessary local files from the Git repository.
+- README.md: Explains the project, implementation and development process.
+
+(will be still extended during development)
+
+I started by retrieving a single website using the requests library. I initially tested several websites, including the CERN website and websites of Osnabrück University. However, I encountered certificate, connection and HTTP errors.
+I therefore decided to use Books to Scrape as my target website.
+I implemented the crawler step by step:
+- Retrieve the HTML content of the starting website.
+- Parse the HTML using BeautifulSoup.
+- Extract the page title and text.
+- Correct the character encoding to UTF-8.
+- Extract links from HTML anchor tags.
+- Convert relative URLs into absolute URLs.
+- Remove URL fragments to reduce unnecessary duplicate URLs.
+- Filter links to remain within the selected website.
+- Create an agenda for URLs that still need to be visited.
+- Use a set to keep track of already visited URLs.
+- Implement a while-loop to crawl multiple pages automatically.
+
+
+During development, I limited the crawler to ten pages to test its functionality. The initial automatic crawling test successfully retrieved ten pages with HTTP status code 200.
+
+Search Index:
+To be implemented.
+
+Query Parser and Search Algorithm:
+To be implemented.
+
+Web Frontend:
+To be implemented.
+
