@@ -1,0 +1,16 @@
+# I exclude my virtual environment because it can be
+# recreated using the requirements.txt file
+aiweb_search/
+
+# Automatically generated Python files
+__pycache__/
+*.pyc
+
+# Automatically generated macOS files
+.DS_Store
+
+# I exclude the generated search index
+indexdir/
+
+# Private environment variables
+.env

@@ -1,0 +1,70 @@
+
+
+# requests is a Python library that allows to send HTTP requests
+# and retrieve the content of websites
+import requests
+
+# BeautifulSoup helps parse HTML and extract information
+# such as text, titles and links from websites
+from bs4 import BeautifulSoup
+
+# Previous version: I only converted relative URLs into absolute URLs # from urllib.parse import urljoin
+# I use urljoin to create absolute URLs and urldefrag
+# to remove fragments that refer to sections of the same page
+from urllib.parse import urldefrag, urljoin
+
+# Define the start URL of the crawler
+# Previously tested websites caused connection or certificate errors
+url = "https://books.toscrape.com/"#"https://cognition.uni-osnabrueck.de/" #"https://ikw.uni-osnabrueck.de/fb8/en/ikw" #"https://info.cern.ch/hypertext/WWW/TheProject.html"
+# I define the root URL to restrict the crawler to this website
+root = "https://books.toscrape.com"
+
+# Send a GET request to download the website
+# Send an HTTP request to retrieve the website
+response = requests.get(url, timeout=10)
+
+
+# Use UTF-8 encoding to display special characters correctly
+# Without this, the pound symbol was displayed as Â£ instead of £
+response.encoding = "utf-8"
+
+# Check the final URL and whether the request was successful
+print(response.url)
+
+# Check if the request was successful
+# 200 = successful request
+# 404 = website not found
+print(response.status_code)
+
+# Parse the downloaded HTML using BeautifulSoup
+# html.parser is Python's built-in HTML parser
+# The variable soup contains the structured HTML content
+soup = BeautifulSoup(response.text, "html.parser")
+
+# Extract the title of the website
+# strip=True removes unnecessary whitespace
+print(soup.title.get_text(strip=True))
+# print(soup.get_text(separator=" ", strip=True))
+
+
+# Extract the text content without HTML tags
+# print(soup.get_text(separator=" ", strip=True))
+
+# Find all HTML anchor tags (a)
+# These tags represent links to other pages
+links = soup.find_all("a")
+
+# Loop through all the links found on the website
+for link in links:
+    # The href attribute contains the destination of a link
+    # Some of these links are relative instead of absolute URLs
+    href = print(link.get("href"))
+
+# Only process links that actually have a destination
+    if href:
+        # Convert relative URLs into absolute URLs
+        absolute_url = urljoin(response.url, href)
+        #print(absolute_url)
+        # I only want to follow links belonging to my chosen website
+        if absolute_url == root or absolute_url.startswith(root + "/"):
+            print("Found:", absolute_url)
