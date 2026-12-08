@@ -32,6 +32,12 @@ I implemented the crawler step by step:
 - tested the search function using an inverted index containing 771 distinct tokens extracted from ten catalogue pages.
 - implemented exception handling after encountering a connection timeout during testing. This allows the crawler to continue if an individual HTTP request fails.
 
+Whoosh Integration
+- extended my original dictionary-based inverted index by integrating the Whoosh library to provide persistent index storage.
+- defined a schema containing three fields: URL, title and content. I use an index writer to add each successfully crawled webpage as an individual document.
+- After the crawling process finishes, I commit the changes to store the index permanently in the indexdir directory.
+- During my initial test, I successfully indexed ten webpages using Whoosh. I temporarily retained my original dictionary-based implementation to ensure that the existing functionality continued to work during the transition.
+
 
 During development, I limited the crawler to ten pages to test its functionality. The initial automatic crawling test successfully retrieved ten pages with HTTP status code 200.
 

@@ -12,6 +12,16 @@ from bs4 import BeautifulSoup
 # to remove fragments that refer to sections of the same page
 from urllib.parse import urldefrag, urljoin
 
+# use Whoosh to create and manage a persistent search index
+from whoosh import index as whoosh_index
+
+# use these field types to define the structure of my index
+from whoosh.fields import Schema, TEXT, ID
+
+# use os to manage the directory where the index is stored
+import os
+
+
 # Define the start URL of the crawler
 # Previously tested websites caused connection or certificate errors
 url = "https://books.toscrape.com/"#"https://cognition.uni-osnabrueck.de/" #"https://ikw.uni-osnabrueck.de/fb8/en/ikw" #"https://info.cern.ch/hypertext/WWW/TheProject.html"
@@ -28,6 +38,25 @@ visited = set()
 # I use a dictionary to store the inverted index
 # Each word is associated with a list of URLs
 index = {}
+
+# define the structure of my Whoosh index
+schema = Schema(
+    url=ID(stored=True, unique=True),
+    title=TEXT(stored=True),
+    content=TEXT(stored=True)
+)
+
+# check the fields of my Whoosh schema
+print("Schema fields:", schema.names())
+
+# create a directory for storing the Whoosh index
+os.makedirs("indexdir", exist_ok=True)
+
+# create a Whoosh index using my defined schema
+ix = whoosh_index.create_in("indexdir", schema)
+
+# I create a writer to add crawled webpages to my Whoosh index
+writer = ix.writer()
 
 # limit the number of visited pages during development
 max_pages = 10
@@ -100,6 +129,9 @@ while agenda and len(visited) < max_pages:
     # store the extracted text content for later indexing
     text = soup.get_text(separator=" ", strip=True)
 
+    # add the extracted webpage information to my Whoosh index
+    writer.add_document(url=url, title=title, content=text)
+
     # convert the text to lowercase and split it into individual words
     words = text.lower().split()
 
@@ -153,6 +185,16 @@ while agenda and len(visited) < max_pages:
                 if absolute_url not in visited and absolute_url not in agenda:
                     agenda.append(absolute_url)
 
+
+    if absolute_url not in visited and absolute_url not in agenda:
+        agenda.append(absolute_url)   
+
+# save all indexed documents permanently and close the writer
+writer.commit()
+
+# I check how many webpages have been stored in my Whoosh index
+print("Whoosh indexed documents:", ix.doc_count())
+
 # define a function to search for webpages containing all query words
 def search(query_words):
     #results = set()
@@ -182,3 +224,4 @@ print("Search test 2:", search(["books", "piano"]))
 print("Search test 3:", search(["books", "xyznonexistent"]))
 print("Search test 4:", search(["books", "fantasy"]))
 print("Search test 5:", search([]))
+
