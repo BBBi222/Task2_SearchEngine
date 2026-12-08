@@ -25,6 +25,10 @@ agenda = [url]
 # a set does not allow duplicate elements
 visited = set()
 
+# I use a dictionary to store the inverted index
+# Each word is associated with a list of URLs
+index = {}
+
 # limit the number of visited pages during development
 max_pages = 10
 
@@ -89,8 +93,22 @@ while agenda and len(visited) < max_pages:
     # store the extracted text content for later indexing
     text = soup.get_text(separator=" ", strip=True)
 
+    # convert the text to lowercase and split it into individual words
+    words = text.lower().split()
+
+    # I iterate through the unique words of the current webpage
+    for word in set(words):
+        if word not in index:
+            index[word] = []
+
+        # add the current URL to the list associated with the word    
+        index[word].append(url)
+
     print("Title:", title)
     print("Text preview:", text[:200])
+
+    # I print the first 20 words to test the tokenization
+    print("Words:", words[:20])
 
 
     # Extract the text content without HTML tags
@@ -128,4 +146,10 @@ while agenda and len(visited) < max_pages:
                 if absolute_url not in visited and absolute_url not in agenda:
                     agenda.append(absolute_url)
 
+# define a function to search for webpages containing all query words
+def search(query_words):
+    results = set()
 
+# check the size of the completed inverted index
+print("Number of indexed words:", len(index))
+print("URLs containing 'books':", index.get("books", []))
