@@ -27,9 +27,16 @@ I implemented the crawler step by step:
 - Create an agenda for URLs that still need to be visited.
 - Use a set to keep track of already visited URLs.
 - Implement a while-loop to crawl multiple pages automatically.
+- implemented a Boolean AND search function that accepts a list of search words and returns the URLs of webpages containing all of them.
+- use Python set intersections to identify common URLs across multiple search terms. The search is case-insensitive and handles empty queries and unknown search words.
+- tested the search function using an inverted index containing 771 distinct tokens extracted from ten catalogue pages.
+- implemented exception handling after encountering a connection timeout during testing. This allows the crawler to continue if an individual HTTP request fails.
 
 
 During development, I limited the crawler to ten pages to test its functionality. The initial automatic crawling test successfully retrieved ten pages with HTTP status code 200.
+
+
+
 
 Search Index:
 To be implemented.

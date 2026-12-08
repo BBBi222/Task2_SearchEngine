@@ -51,7 +51,14 @@ while agenda and len(visited) < max_pages:
     # Send an HTTP request to retrieve the website
     #response = requests.get(url, timeout=10) #old version with automatic redirects
     #disable automatic redirects to prevent requests to external websites
-    response = requests.get(url, timeout=10, allow_redirects=False)
+    #response = requests.get(url, timeout=10, allow_redirects=False)
+
+    # handle connection errors to prevent the crawler from crashing, it crashed 
+    try:
+        response = requests.get(url, timeout=10, allow_redirects=False)
+    except requests.exceptions.RequestException as error:
+        print("Request failed:", error)
+        continue
 
     # Use UTF-8 encoding to display special characters correctly
     # Without this, the pound symbol was displayed as Â£ instead of £
@@ -127,7 +134,7 @@ while agenda and len(visited) < max_pages:
         # The href attribute contains the destination of a link
         # Some of these links are relative instead of absolute URLs
         #href = print(link.get("href"))
-        # I store the link destination in a variable for further processing
+        # store the link destination in a variable for further processing
         href = link.get("href")
 
         # Only process links that actually have a destination
@@ -148,8 +155,30 @@ while agenda and len(visited) < max_pages:
 
 # define a function to search for webpages containing all query words
 def search(query_words):
-    results = set()
+    #results = set()
+        # return an empty set if no search words are provided
+    if not query_words:
+        return set()
+
+    # retrieve the URLs associated with the first search word
+    results = set(index.get(query_words[0].lower(), []))
+
+    # iterate through the remaining search words
+    for word in query_words[1:]:
+        word_urls = set(index.get(word.lower(), []))
+
+    # keep only the URLs that contain both search words
+        results = results.intersection(word_urls)
+
+    # return the URLs containing all search words
+    return results
 
 # check the size of the completed inverted index
 print("Number of indexed words:", len(index))
 print("URLs containing 'books':", index.get("books", []))
+
+print("Search test 1:", search(["books"]))
+print("Search test 2:", search(["books", "piano"]))
+print("Search test 3:", search(["books", "xyznonexistent"]))
+print("Search test 4:", search(["books", "fantasy"]))
+print("Search test 5:", search([]))
