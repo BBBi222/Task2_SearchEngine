@@ -41,7 +41,10 @@ Whoosh Integration
 
 During development, I limited the crawler to ten pages to test its functionality. The initial automatic crawling test successfully retrieved ten pages with HTTP status code 200.
 
-
+Independent Search Program
+- created a separate search.py file to search the persistent Whoosh index independently of the crawler.
+- use Whoosh's QueryParser to interpret search queries and retrieve matching documents. The search function returns a list of dictionaries containing the URL, title and content of each matching webpage.
+- successfully tested single-word queries, multiple-word queries, unknown search terms and empty queries.
 
 
 Search Index:
