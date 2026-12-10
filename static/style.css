@@ -1,0 +1,50 @@
+/* Define the basic appearance of the website */
+body {
+    background-color:#f5f2ea; 
+    font-family: Arial, sans-serif;
+    color: #333333;
+    max-width: 800px;
+    margin: 50px auto; /* Center the content horizontally and add space at the top and bottom */
+    padding: 20px; /* Add space between the content and its surrounding edges */
+}
+
+/* Style the main headings */
+h1 {
+    color: #344b3b;
+}
+
+/* Style the search input field */
+input {
+    padding: 10px; /* Adds space inside the input field */
+    width: 280px;
+    border: 1px solid #cccccc; /* Creates a thin, light grey border */
+    border-radius: 5px; /* Slightly rounds the corners */
+}
+
+/* Style the search button */
+button {
+    padding: 10px 20px; /* Adds space inside the button */
+    background-color: #344b3b; /* Dark green background */
+    color: white; /* White text */
+    border: none; /* Removes the default border */
+    border-radius: 5px; /* Slightly rounds the corners */
+    cursor: pointer; /* Changes the cursor to a pointer on hover */
+}
+
+
+/* Style clickable links */
+a {
+    color: #344b3b;
+    text-decoration: none;
+}
+
+/* Underline links when hovering over them */
+a:hover {
+    text-decoration: underline;
+}
+
+/* Improve the readability of paragraphs */
+p {
+    line-height: 1.5;
+}
+

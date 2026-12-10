@@ -4,13 +4,14 @@ from flask import Flask, render_template, request
 # import my search function to retrieve matching webpages
 from search import search
 
-# initialize my Flask application
+# initialize the Flask application
 app = Flask(__name__)
 
 # define the route for the homepage
 @app.route("/") # Connects the homepage URL to the following function, it is called a decorator
 def home(): # Defines the function executed when someone visits the homepage
-    return "Welcome to my Book Search Engine!" # 	Sends the response back to the browser
+    # return "Welcome to my Book Search Engine!" # 	Sends the response back to the browser
+    return render_template("home.html")
 
 # define the route for processing search queries
 # Defines the URL for search requests

@@ -1,5 +1,10 @@
 <h1>Search Results</h1>
 
+<!-- Connect the HTML page to the CSS stylesheet -->
+ <!-- link Connects an external resource to HTML, rel="stylesheet" specifies that the linked file is a stylesheet, href specifies the file location -->
+<!-- url_for() Flask function that generates the correct URL, 'static' refers to the static folder, filename='style.css' specifies CSS file  -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
 <!-- Displays the user's search query -->
 <p>Results for: {{ query }}</p>
 <!-- Displays the number of results -->

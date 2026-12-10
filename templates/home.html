@@ -1,5 +1,13 @@
-<p>Discover your next favourite book.</p>
+<!-- title in the browser tab -->
+<title>Book Search Engine</title>
 
+<!-- Connect the HTML page to the CSS stylesheet -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<!-- heading on the webpage -->
+<h1>Book Search Engine</h1>
+
+<p>Discover your next favourite book.</p>
 <!-- create a search form to collect the user's search query -->
  <!-- Specifies where the search request is sent, sends the search query through the URL -->
 <form action="/search" method="get"> 
@@ -8,3 +16,6 @@
     <!--Submits the form when clicked -->
     <button type="submit">Search</button>
 </form>
+
+<!-- Explain how users can activate fuzzy search -->
+<p><small>Not sure about the spelling? Add ~1 to your search word, e.g. fantsy~1.</small></p> <!-- use small font-->

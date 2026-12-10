@@ -2,9 +2,19 @@
 Part of the seminar Artificial Intelligence and the Web, Task 2.
 The aim of this project is to develop a search engine that automatically crawls a website, indexes its content and allows users to search for relevant information through a web interface.
 
-After encountering several errors with the initially tested websites, I decided to build a book search engine using the website Books to Scrape. This website contains 1,000 books and was specifically designed for practicing web scraping. I chose this website because of its clear HTML structure, different categories and numerous interconnected subpages.
+After encountering several errors with the initially tested websites, I decided to build a book search engine using the website Books to Scrape (books.toscrape.com). This website contains 1,000 books and was specifically designed for practicing web scraping. 
 
-Project Structure:
+## Technologies Used
+- Python: Handles the application logic.
+- Requests: Retrieves website content.
+- BeautifulSoup: Parses HTML and extracts text and links.
+- Whoosh: Handles indexing and searching.
+- Flask: Connects the search function to the web interface.
+- HTML: Defines the content and structure of the website.
+- CSS: Defines the visual appearance of the website.
+- Jinja2: Displays dynamic search results in HTML templates.
+
+## Project Structure:
 - crawler.py: Crawls the website and discovers internal links.
 - search.py: Searches the persistent Whoosh index independently of the crawler.
 - app.py: Connects the search function to the Flask web application.
@@ -62,12 +72,25 @@ During development, I limited the crawler to ten pages to test its functionality
 - successfully crawled and indexed 1,195 webpage documents from Books to Scrape.
 - The generated index is stored permanently and can be accessed by the search application without crawling the website again.
 
+## Creative Search Feature: Fuzzy Search
+- extended the QueryParser with Whoosh's FuzzyTermPlugin.
+- implemented fuzzy search to allow small spelling mistakes in search queries.
+- Users can add ~1 to a search word to allow one character edit.
+- added a short explanation on the homepage to show users how to use fuzzy search.
+- successfully tested normal search queries and fuzzy search queries.
 
 ## Installation and Usage
-- Install the required Python libraries: python -m pip install -r requirements.txt
-- Run the crawler to create the Whoosh index: python crawler.py
-- Start the Flask web application: python -m flask --app app run
-- Open the following address in a web browser: http://127.0.0.1:5000
+- Install the required Python libraries: "python -m pip install -r requirements.txt"
+- Run the crawler to create the Whoosh index: "python crawler.py"
+- Start the Flask web application: "python -m flask --app app run"
+- Open the following address in a web browser: "http://127.0.0.1:5000"
 - Enter one or multiple search words to find matching webpages.
+
+## UI Improvement
+- created a static folder containing a style.css file.
+- connected the CSS stylesheet to both HTML templates.
+- added a consistent colour scheme with a cream background and dark green headings.
+- styled the search field, button and clickable links.
+- improved the readability through spacing and font settings.
 
 The crawler does not need to be executed again for every search because the index is stored permanently.
