@@ -1,6 +1,6 @@
-#Book Search Engine
+# Book Search Engine
 
-Part of the seminar Artificial Intelligence and the Web.
+Part of the seminar Artificial Intelligence and the Web, Task 2.
 The aim of this project is to develop a search engine that automatically crawls a website, indexes its content and allows users to search for relevant information through a web interface.
 
 After encountering several errors with the initially tested websites, I decided to build a book search engine using the website Books to Scrape. This website contains 1,000 books and was specifically designed for practicing web scraping. I chose this website because of its clear HTML structure, different categories and numerous interconnected subpages.
@@ -38,7 +38,6 @@ Whoosh Integration
 - After the crawling process finishes, I commit the changes to store the index permanently in the indexdir directory.
 - During my initial test, I successfully indexed ten webpages using Whoosh. I temporarily retained my original dictionary-based implementation to ensure that the existing functionality continued to work during the transition.
 
-
 During development, I limited the crawler to ten pages to test its functionality. The initial automatic crawling test successfully retrieved ten pages with HTTP status code 200.
 
 Independent Search Program
@@ -46,13 +45,9 @@ Independent Search Program
 - use Whoosh's QueryParser to interpret search queries and retrieve matching documents. The search function returns a list of dictionaries containing the URL, title and content of each matching webpage.
 - successfully tested single-word queries, multiple-word queries, unknown search terms and empty queries.
 
-
-Search Index:
-To be implemented.
-
-Query Parser and Search Algorithm:
-To be implemented.
-
-Web Frontend:
-To be implemented.
+Flask Web Application
+- created a basic web frontend using Flask, HTML and Jinja2.
+- The homepage contains a search form that sends the user's query to the Flask application using a GET request.
+- connected the Flask application to my independent Whoosh search function. The results page displays matching webpage titles, clickable links and short text previews. I also added a message for searches without matching results.
+- removed the temporary ten-page crawling limit and deactivated my previous dictionary-based implementation because Whoosh now handles indexing and searching.
 

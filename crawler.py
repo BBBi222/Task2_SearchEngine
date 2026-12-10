@@ -37,7 +37,7 @@ visited = set()
 
 # I use a dictionary to store the inverted index
 # Each word is associated with a list of URLs
-index = {}
+# index = {}
 
 # define the structure of my Whoosh index
 schema = Schema(
@@ -59,11 +59,14 @@ ix = whoosh_index.create_in("indexdir", schema)
 writer = ix.writer()
 
 # limit the number of visited pages during development
-max_pages = 10
+# max_pages = 10
 
 # continue crawling as long as there are URLs left in the agenda
 # and the maximum number of pages has not been reached
-while agenda and len(visited) < max_pages:
+# while agenda and len(visited) < max_pages:
+
+# I continue crawling until there are no URLs left in the agenda
+while agenda:
     url = agenda.pop()
 
     # skip URLs that I have already visited
@@ -74,7 +77,10 @@ while agenda and len(visited) < max_pages:
     visited.add(url)
 
     # display the crawling progress and the current URL
-    print("Crawling page", len(visited), "of", max_pages, ":", url)
+    # print("Crawling page", len(visited), "of", max_pages, ":", url)
+
+    # I display the crawling progress without a fixed page limit
+    print("Crawling page", len(visited), ":", url)
 
     # Send a GET request to download the website
     # Send an HTTP request to retrieve the website
@@ -133,21 +139,21 @@ while agenda and len(visited) < max_pages:
     writer.add_document(url=url, title=title, content=text)
 
     # convert the text to lowercase and split it into individual words
-    words = text.lower().split()
+    # words = text.lower().split()
 
-    # I iterate through the unique words of the current webpage
-    for word in set(words):
-        if word not in index:
-            index[word] = []
+    # # I iterate through the unique words of the current webpage
+    # for word in set(words):
+    #     if word not in index:
+    #         index[word] = []
 
-        # add the current URL to the list associated with the word    
-        index[word].append(url)
+    #     # add the current URL to the list associated with the word    
+    #     index[word].append(url)
 
     print("Title:", title)
     print("Text preview:", text[:200])
 
     # I print the first 20 words to test the tokenization
-    print("Words:", words[:20])
+    # print("Words:", words[:20])
 
 
     # Extract the text content without HTML tags
@@ -196,32 +202,32 @@ writer.commit()
 print("Whoosh indexed documents:", ix.doc_count())
 
 # define a function to search for webpages containing all query words
-def search(query_words):
-    #results = set()
-        # return an empty set if no search words are provided
-    if not query_words:
-        return set()
+# def search(query_words):
+#     #results = set()
+#         # return an empty set if no search words are provided
+#     if not query_words:
+#         return set()
 
-    # retrieve the URLs associated with the first search word
-    results = set(index.get(query_words[0].lower(), []))
+#     # retrieve the URLs associated with the first search word
+#     results = set(index.get(query_words[0].lower(), []))
 
-    # iterate through the remaining search words
-    for word in query_words[1:]:
-        word_urls = set(index.get(word.lower(), []))
+#     # iterate through the remaining search words
+#     for word in query_words[1:]:
+#         word_urls = set(index.get(word.lower(), []))
 
-    # keep only the URLs that contain both search words
-        results = results.intersection(word_urls)
+#     # keep only the URLs that contain both search words
+#         results = results.intersection(word_urls)
 
-    # return the URLs containing all search words
-    return results
+#     # return the URLs containing all search words
+#     return results
 
 # check the size of the completed inverted index
-print("Number of indexed words:", len(index))
-print("URLs containing 'books':", index.get("books", []))
+# print("Number of indexed words:", len(index))
+# print("URLs containing 'books':", index.get("books", []))
 
-print("Search test 1:", search(["books"]))
-print("Search test 2:", search(["books", "piano"]))
-print("Search test 3:", search(["books", "xyznonexistent"]))
-print("Search test 4:", search(["books", "fantasy"]))
-print("Search test 5:", search([]))
+# print("Search test 1:", search(["books"]))
+# print("Search test 2:", search(["books", "piano"]))
+# print("Search test 3:", search(["books", "xyznonexistent"]))
+# print("Search test 4:", search(["books", "fantasy"]))
+# print("Search test 5:", search([]))
 

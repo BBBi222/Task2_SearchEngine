@@ -1,0 +1,27 @@
+<h1>Search Results</h1>
+
+<!-- Displays the user's search query -->
+<p>Results for: {{ query }}</p>
+<!-- Displays the number of results -->
+<p>Number of results: {{ results|length }}</p>
+
+<!-- display a message if no matching webpages are found -->
+{% if not results %}
+    <p>No results found. Please try another search term.</p>
+{% endif %}
+
+<!-- display the title and link of each matching webpage -->
+<!-- Iterates through the search results -->
+{% for result in results %}
+<!-- Creates a smaller heading for each result,	retrieves the stored URL and title -->
+    <h3><a href="{{ result.url }}">{{ result.title }}</a></h3>
+
+    <!-- display a short preview of the webpage content -->
+     <!-- result.content retrieves the stored webpage text, [:200] selects the first 200 characters, ... indicates that more text is available, </p> displays the preview as a paragraph  -->
+    <p>{{ result.content[:200] }}...</p>
+
+  <!--  Ends the Jinja2 loop -->
+{% endfor %}
+
+<!-- allow the user to return to the homepage -->
+<a href="/">Back to search</a>
