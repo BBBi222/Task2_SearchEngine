@@ -189,11 +189,7 @@ while agenda:
 
                 # avoid adding URLs that are already visited or in the agenda
                 if absolute_url not in visited and absolute_url not in agenda:
-                    agenda.append(absolute_url)
-
-
-    if absolute_url not in visited and absolute_url not in agenda:
-        agenda.append(absolute_url)   
+                    agenda.append(absolute_url)  
 
 # save all indexed documents permanently and close the writer
 writer.commit()

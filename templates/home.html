@@ -1,8 +1,17 @@
-<!-- title in the browser tab -->
-<title>Book Search Engine</title>
+<!-- standard HTML structure even though it also worked without it -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> <!-- for special characters-->
 
-<!-- Connect the HTML page to the CSS stylesheet -->
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- title in the browser tab -->
+    <title>Book Search Engine</title>
+
+    <!-- Connect the HTML page to the CSS stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
 
 <!-- heading on the webpage -->
 <h1>Book Search Engine</h1>
@@ -19,3 +28,6 @@
 
 <!-- Explain how users can activate fuzzy search -->
 <p><small>Not sure about the spelling? Add ~1 to your search word, e.g. fantsy~1.</small></p> <!-- use small font-->
+
+</body>
+</html>

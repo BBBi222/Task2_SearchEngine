@@ -22,11 +22,10 @@ After encountering several errors with the initially tested websites, I decided 
 - templates/results.html: Displays search results, clickable titles and text previews.
 - indexdir/: Contains the automatically generated Whoosh index. This directory is created locally when running crawler.py
   and is excluded from GitHub.
+- static/style.css: Defines the visual appearance of the web application.
 - requirements.txt: Contains the required Python libraries.
 - .gitignore: Excludes unnecessary local files from the Git repository.
 - README.md: Explains the project, implementation and development process.
-
-(will be still extended during development)
 
 ## Crawler Implementation
 - started by retrieving a single website using the requests library. I initially tested several websites, including the CERN website and websites of Osnabrück University. However, I encountered certificate, connection and HTTP errors. I therefore decided to use Books to Scrape (books.toscrape.com) as my target website.
@@ -68,7 +67,6 @@ During development, I limited the crawler to ten pages to test its functionality
 
 ## Full Website Crawl
 - removed the temporary ten-page crawling limit and deactivated my previous dictionary-based implementation because Whoosh now handles indexing and searching.
-- deactivated my previous dictionary-based implementation because Whoosh now handles indexing and searching.
 - successfully crawled and indexed 1,195 webpage documents from Books to Scrape.
 - The generated index is stored permanently and can be accessed by the search application without crawling the website again.
 
@@ -94,3 +92,6 @@ During development, I limited the crawler to ten pages to test its functionality
 - improved the readability through spacing and font settings.
 
 The crawler does not need to be executed again for every search because the index is stored permanently.
+
+## Contribution
+I completed this project individually.

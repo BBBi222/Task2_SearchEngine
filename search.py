@@ -53,7 +53,10 @@ def search(query_text):
             matching_pages.append({
                 "title": result["title"],
                 "url": result["url"],
-                "content": result["content"]
+                "content": result["content"],
+
+                ## Generate a relevant text excerpt based on the search query
+                # "teaser": result.highlights("content")
             })
 
     # return the matching webpages for further processing
